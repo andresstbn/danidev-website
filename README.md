@@ -1,69 +1,68 @@
 # danidev-website
 
-Personal website of Daniel A. Esteban — Tech Lead specializing in payment infrastructure and distributed systems.
+Personal site of Daniel A. Esteban (DANIDEV), software engineer and architect. Live at [danidev.co](https://danidev.co).
 
-Built as a static, bilingual (EN/ES) site with a dark theme and a minimal footprint.
+A prerendered, bilingual (English and Spanish) Nuxt site with a dark and a light theme and no client-side data fetching.
 
 ## Stack
 
 | Layer | Choice |
 |---|---|
-| Framework | [Nuxt 4](https://nuxt.com) |
-| i18n | [@nuxtjs/i18n](https://i18n.nuxtjs.org) — `en` / `es`, browser-language detection |
-| Fonts | [Geist & Geist Mono](https://vercel.com/font) via `@nuxtjs/google-fonts` |
+| Framework | [Nuxt 4](https://nuxt.com), pages prerendered |
+| Routing and hreflang | [@nuxtjs/i18n](https://i18n.nuxtjs.org): `/` is English, `/es` is Spanish |
+| Theme | `@nuxtjs/color-mode`, dark by default |
+| Fonts | Archivo (variable, width axis) and IBM Plex Mono, self-hosted through Fontsource |
 | Images | `@nuxt/image` |
-| Styling | Vanilla CSS with design tokens (`tokens.css`) |
-| Package manager | [pnpm](https://pnpm.io) |
-| Deployment | Docker · self-hosted via [Coolify](https://coolify.io) |
+| Styling | Plain CSS with design tokens in `app/assets/css/tokens.css` |
+| Deployment | Docker, self-hosted with [Coolify](https://coolify.io) |
 
 ## Project structure
 
 ```
 app/
-  assets/css/     # Design tokens, base styles, component CSS
-  components/     # Hero, About, Experience, Expertise sections
-  composables/    # useAccent — dynamic accent-color composable
-  pages/          # index.vue (prerendered)
-i18n/
-  locales/
-    en.json       # English strings
-    es.json       # Spanish strings
-public/           # Static assets
-articles/         # Writing / notes (local markdown)
-Dockerfile        # Production container
-nuxt.config.ts
+  assets/css/      tokens.css (palette, type, theme) and base.css
+  components/      one component per section, plus ControlLoop (the hero figure)
+  composables/     useContent: the copy for the active locale
+  content/         en.ts, es.ts (all copy) and site.ts (links, email)
+  layouts/         default.vue (nav and footer); /cv renders without it
+  pages/           index.vue and cv.vue
+public/            favicon, og.png, robots, sitemap, cv/*.pdf
+scripts/           render-assets.sh and og.html
 ```
+
+## Editing content
+
+All copy lives in `app/content/en.ts`. `es.ts` is typed against it, so a missing or misnamed
+translation fails `pnpm typecheck` instead of rendering blank.
+
+The two hero lines are scaled to fill the full width. If you change their text, update the `fit`
+value next to each line (the line's width in ems at the headline font).
 
 ## Local development
 
 ```bash
 pnpm install
-pnpm dev          # http://localhost:3000
+pnpm dev
 ```
-
-## Build & preview
-
-```bash
-pnpm build
-pnpm preview
-```
-
-## Deployment
-
-The site ships as a Node.js server inside a Docker container and is deployed via Coolify.
-
-```bash
-docker build -t danidev-website .
-docker run -p 3000:3000 danidev-website
-```
-
-## Localization
-
-Locale files live in `i18n/locales/`. Add or update keys in both `en.json` and `es.json` to keep both languages in sync. The active locale is detected from the browser and persisted in a cookie (`i18n_lang`).
-
-## Linting & type-checking
 
 ```bash
 pnpm lint
 pnpm typecheck
+pnpm build && pnpm preview
+```
+
+## Derived assets
+
+`public/og.png` and the two PDFs under `public/cv/` are rendered from the site with headless
+Chrome and committed. Regenerate them after changing the CV content or the share image:
+
+```bash
+./scripts/render-assets.sh
+```
+
+## Deployment
+
+```bash
+docker build -t danidev-website .
+docker run -p 3000:3000 danidev-website
 ```

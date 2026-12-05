@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- Source of public/og.png. Rendered at 1200x630 by scripts/render-assets.sh. -->
+<meta charset="utf-8">
+<style>
+  @font-face {
+    font-family: Archivo;
+    src: url('../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2') format('woff2');
+    font-weight: 100 900; font-stretch: 62% 125%;
+  }
+  @font-face {
+    font-family: Plex;
+    src: url('../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+  }
+  * { margin: 0; box-sizing: border-box; }
+  body { width: 1200px; height: 630px; background: #101111; color: #f0efe9; font-family: Archivo; padding: 64px 72px; display: flex; flex-direction: column; justify-content: space-between; }
+  .brand { font-weight: 800; font-stretch: 125%; font-size: 26px; display: flex; align-items: baseline; gap: 7px; }
+  .brand i, .node.on { background: #c9f36a; }
+  .brand i { width: 11px; height: 11px; }
+  h1 { font-weight: 700; font-stretch: 112%; letter-spacing: -0.035em; line-height: 0.98; }
+  h1 span { display: block; white-space: nowrap; }
+  h1 span:first-child { font-size: 128.5px; }
+  h1 span:last-child { font-size: 70.6px; margin-top: 8px; }
+  .loop { display: flex; align-items: center; }
+  .node { width: 22px; height: 22px; border: 1.5px solid rgba(240, 239, 233, 0.5); flex: none; }
+  .node.h { border-radius: 50%; }
+  .node.on { border-color: #c9f36a; }
+  .wire { flex: 1; height: 1.5px; background: rgba(240, 239, 233, 0.3); }
+  .wire.live { background: #c9f36a; }
+  footer { display: flex; justify-content: space-between; font-family: Plex; font-size: 19px; color: #8b9193; margin-top: 18px; }
+</style>
+<div class="brand">DANIDEV<i></i></div>
+<h1><span>I build systems.</span><span>I engineer how they get built.</span></h1>
+<div>
+  <div class="loop">
+    <div class="node h"></div><div class="wire live"></div>
+    <div class="node"></div><div class="wire live"></div>
+    <div class="node on"></div><div class="wire"></div>
+    <div class="node"></div><div class="wire"></div>
+    <div class="node"></div><div class="wire"></div>
+    <div class="node h"></div>
+  </div>
+  <footer><span>Daniel A. Esteban, software engineer and architect</span><span>danidev.co</span></footer>
+</div>
