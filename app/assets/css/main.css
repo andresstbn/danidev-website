@@ -1,6 +1,0 @@
-/* ═══════════════════════════════════════════════
-   Main CSS — imports design tokens and base styles
-   ═══════════════════════════════════════════════ */
-
-@import './tokens.css';
-@import './base.css';

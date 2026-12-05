@@ -1,12 +1,11 @@
-<script setup lang="ts">
-// Using auto-imported components
-</script>
-
 <template>
   <div>
     <HeroSection />
-    <AboutSection />
-    <ExperienceTimeline />
-    <ExpertiseGrid />
+    <PracticeSection />
+    <PrinciplesSection />
+    <TrajectorySection />
+    <TeachingNotes />
+    <BeyondSection />
+    <ContactSection />
   </div>
 </template>

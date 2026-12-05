@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://danidev.co/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://danidev.co/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://danidev.co/es"/>
+  </url>
+  <url>
+    <loc>https://danidev.co/es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://danidev.co/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://danidev.co/es"/>
+  </url>
+  <url>
+    <loc>https://danidev.co/cv</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://danidev.co/cv"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://danidev.co/es/cv"/>
+  </url>
+  <url>
+    <loc>https://danidev.co/es/cv</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://danidev.co/cv"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://danidev.co/es/cv"/>
+  </url>
+</urlset>
