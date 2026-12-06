@@ -1,6 +1,7 @@
 <template>
   <div>
     <HeroSection />
+    <ControlLoop />
     <PracticeSection />
     <PrinciplesSection />
     <TrajectorySection />

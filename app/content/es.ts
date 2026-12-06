@@ -13,7 +13,9 @@ const content: Content = {
     practice: 'Práctica',
     principles: 'Principios',
     trajectory: 'Trayectoria',
-    notes: 'Notas',
+    teaching: 'Docencia',
+    menu: 'Menú',
+    close: 'Cerrar',
     contact: 'Contacto',
     skip: 'Saltar al contenido',
     theme: 'Cambiar entre modo oscuro y claro',
@@ -22,8 +24,8 @@ const content: Content = {
 
   hero: {
     lines: [
-      { text: 'Construyo sistemas.', fit: 10.95 },
-      { text: 'Diseño la ingeniería que los construye.', fit: 19.97 }
+      { text: 'Construyo sistemas.', fit: 10.41 },
+      { text: 'Diseño la ingeniería que los construye.', fit: 17.44 }
     ],
     lede:
       'Soy Daniel A. Esteban, ingeniero y arquitecto de software en Colombia. Ingeniero electrónico de formación y magíster en Ingeniería de Software. Llevo años liderando sistemas donde una falla se paga con dinero real. Hoy dirijo agentes que hacen buena parte de la construcción, y respondo por todo lo que llega a producción.',
@@ -35,6 +37,7 @@ const content: Content = {
   },
 
   loop: {
+    title: 'Cómo se construyen',
     label: 'Diagrama de un ciclo de entrega con agentes, en siete etapas',
     caption:
       'Fig. 1. La entrega de software dibujada como un sistema de control de lazo cerrado. La ejecución se delega. La señal de referencia y la firma siguen siendo humanas.',

@@ -9,8 +9,10 @@
   --font-sans: 'Archivo Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
-  --max: 1320px;
-  --pad: clamp(20px, 4vw, 48px);
+  --max: 1440px;
+  --pad: clamp(20px, 4.4vw, 64px);
+  --gap: clamp(16px, 2.2vw, 32px);
+  --nav-h: 64px;
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
 
   /* dark is the default */
