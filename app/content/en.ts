@@ -14,7 +14,9 @@ const content = {
     practice: 'Practice',
     principles: 'Principles',
     trajectory: 'Trajectory',
-    notes: 'Notes',
+    teaching: 'Teaching',
+    menu: 'Menu',
+    close: 'Close',
     contact: 'Contact',
     skip: 'Skip to content',
     theme: 'Switch between dark and light',
@@ -24,8 +26,8 @@ const content = {
   hero: {
     // `fit` is how many ems wide the line is; the headline scales each line to the full measure.
     lines: [
-      { text: 'I build systems.', fit: 8.22 },
-      { text: 'I engineer how they get built.', fit: 14.95 }
+      { text: 'I build systems.', fit: 7.73 },
+      { text: 'I engineer how they get built.', fit: 12.86 }
     ],
     lede:
       'I’m Daniel A. Esteban, a software engineer and architect based in Colombia. Electronic engineer by training, with a master’s in software engineering. I have spent years leading systems where a failure is paid in real money. Today I direct agents to do much of the building, and I stay accountable for everything that ships.',
@@ -37,6 +39,7 @@ const content = {
   },
 
   loop: {
+    title: 'How it gets built',
     label: 'Diagram of an agentic delivery loop, in seven stages',
     caption:
       'Fig. 1. Software delivery drawn as a closed-loop control system. Execution is delegated. The reference signal and the sign-off stay human.',

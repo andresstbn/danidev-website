@@ -4,7 +4,7 @@ const c = useContent()
 
 <template>
   <div>
-    <a class="skip mono" href="#main">{{ c.nav.skip }}</a>
+    <a class="skip" href="#main">{{ c.nav.skip }}</a>
     <SiteNav />
     <main id="main">
       <slot />

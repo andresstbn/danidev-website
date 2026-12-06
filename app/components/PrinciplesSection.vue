@@ -4,51 +4,70 @@ const c = useContent()
 
 <template>
   <section id="principles" class="principles">
-    <div class="container sec-grid">
-      <h2 class="sec-title">{{ c.principles.title }}</h2>
-      <div>
-        <p class="sec-lede">{{ c.principles.lede }}</p>
-        <ul>
-          <li v-for="p in c.principles.items" :key="p.t">
-            <h3>{{ p.t }}</h3>
-            <p>{{ p.d }}</p>
-          </li>
-        </ul>
+    <div class="container">
+      <div class="head grid">
+        <h2 class="label">{{ c.principles.title }}</h2>
+        <p>{{ c.principles.lede }}</p>
       </div>
+
+      <ul>
+        <li v-for="p in c.principles.items" :key="p.t" class="grid">
+          <h3>{{ p.t }}</h3>
+          <p>{{ p.d }}</p>
+        </li>
+      </ul>
     </div>
   </section>
 </template>
 
 <style scoped>
-/* The one inverted band on the page. */
+/* The one inverted band on the page, and its loudest passage. */
 .principles {
-  padding: clamp(72px, 10vw, 136px) 0;
+  padding: clamp(88px, 11vw, 176px) 0 clamp(96px, 12vw, 200px);
   background: var(--inv-bg);
   color: var(--inv-fg);
 }
-.principles :deep(::selection), .principles ::selection { background: var(--inv-fg); color: var(--inv-bg); }
-.sec-title::before { background: var(--inv-fg); }
-.sec-lede { color: var(--inv-fg-2); }
+.principles ::selection { background: var(--inv-fg); color: var(--inv-bg); }
 
-ul { margin-top: clamp(40px, 5vw, 72px); }
-li {
-  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: 12px var(--pad);
-  align-items: end;
-  padding: clamp(24px, 3vw, 40px) 0;
-  border-top: 1px solid var(--inv-line);
-}
-li:last-child { padding-bottom: 0; }
+.head { row-gap: 20px; align-items: baseline; }
+.head .label { grid-column: 1 / span 6; }
+.head p { grid-column: 7 / -1; color: var(--inv-fg-2); font-size: clamp(17px, 1.4vw, 20px); max-width: 28em; }
+
+ul { margin-top: clamp(56px, 8vw, 128px); display: grid; gap: clamp(56px, 7.6vw, 124px); }
+li { row-gap: clamp(16px, 1.8vw, 28px); }
 h3 {
-  font-size: clamp(27px, 3.5vw, 50px);
-  font-weight: 640;
-  font-variation-settings: 'wdth' 100;
-  letter-spacing: -0.032em;
-  line-height: 1.02;
+  grid-column: 1 / -1;
+  font-size: clamp(38px, 6.7vw, 104px);
+  font-weight: 680;
+  letter-spacing: -0.046em;
+  line-height: 0.95;
+  max-width: 13.2em;
   text-wrap: balance;
 }
-li p { color: var(--inv-fg-2); font-size: 16px; line-height: 1.5; max-width: 30em; text-wrap: pretty; padding-bottom: 0.25em; }
+li p {
+  grid-column: 7 / span 5;
+  color: var(--inv-fg-2); font-size: clamp(16px, 1.3vw, 19px); line-height: 1.45;
+  max-width: 30em; text-wrap: pretty;
+}
 
-@media (max-width: 820px) {
-  li { grid-template-columns: minmax(0, 1fr); }
+/* Reading focus: a position is at full strength while it crosses the middle of the screen. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    li {
+      animation: focus linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+@keyframes focus {
+  0% { opacity: 0.2; }
+  24%, 72% { opacity: 1; }
+  100% { opacity: 0.2; }
+}
+
+@media (max-width: 760px) {
+  .head .label, .head p, li p { grid-column: 1 / -1; }
+  h3 { letter-spacing: -0.04em; line-height: 0.98; }
 }
 </style>

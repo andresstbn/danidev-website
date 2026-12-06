@@ -4,7 +4,7 @@
 const c = useContent()
 const stages = computed(() => c.value.loop.stages)
 
-const STEP_MS = 1700
+const STEP_MS = 2600
 const RETURN = 6 // the feedback stage is drawn as the wire back to the start
 const AGENTS = 2 // its outgoing wire fans into three parallel lanes
 
@@ -77,6 +77,15 @@ const pad = (n: number) => String(n + 1).padStart(2, '0')
 </script>
 
 <template>
+  <section class="band" aria-labelledby="loop-title">
+    <div class="container">
+      <h2 id="loop-title" class="label">{{ c.loop.title }}</h2>
+      <p class="readout" aria-hidden="true">
+        <Transition name="swap" mode="out-in">
+          <span :key="Math.max(phase, 0)">{{ shown.desc }}</span>
+        </Transition>
+      </p>
+
   <figure ref="root" class="loop" :aria-label="c.loop.label">
     <div class="rails mono" aria-hidden="true">
       <div class="rail human"><span>{{ c.loop.railHuman }}</span></div>
@@ -115,11 +124,6 @@ const pad = (n: number) => String(n + 1).padStart(2, '0')
       </li>
     </ol>
 
-    <p class="readout" aria-hidden="true">
-      <span class="mono">{{ pad(Math.max(phase, 0)) }}</span>
-      <span>{{ shown.desc }}</span>
-    </p>
-
     <figcaption class="mono">
       <span>{{ c.loop.caption }}</span>
       <span class="legend" aria-hidden="true">
@@ -128,21 +132,36 @@ const pad = (n: number) => String(n + 1).padStart(2, '0')
       </span>
     </figcaption>
   </figure>
+    </div>
+  </section>
 </template>
 
 <style scoped>
-.loop {
-  --n: 30px;
-  --draw: 1.5s;
-  margin-top: clamp(40px, 4.4vw, 64px);
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-  animation: appear 0.9s 0.7s both;
+/* A band of its own: the second sentence of the headline, drawn. */
+.band {
+  --bg: var(--surface);
+  background: var(--bg);
+  padding: clamp(56px, 7vw, 112px) 0 clamp(40px, 4.4vw, 64px);
 }
-@keyframes appear { from { opacity: 0; } }
+.readout {
+  margin-top: clamp(24px, 3vw, 44px);
+  min-height: 2.36em;
+  font-size: clamp(24px, 3.3vw, 50px); line-height: 1.12; letter-spacing: -0.026em; font-weight: 460;
+  max-width: 24em; text-wrap: balance;
+}
+.readout span { display: block; }
+.swap-enter-active, .swap-leave-active { transition: opacity 0.22s, transform 0.3s var(--ease); }
+.swap-enter-from { opacity: 0; transform: translateY(0.18em); }
+.swap-leave-to { opacity: 0; }
+
+.loop {
+  --n: 40px;
+  --draw: 2.3s;
+  margin-top: clamp(40px, 5vw, 80px);
+}
 
 /* ── accountability rails ───────────────────────────────────────── */
-.rails { display: grid; gap: 10px; margin-bottom: 26px; color: var(--fg-3); }
+.rails { display: grid; gap: 12px; margin-bottom: 34px; color: var(--fg-3); }
 .rail { position: relative; height: 18px; border-top: 1px solid var(--line-strong); }
 .rail::before, .rail::after { content: ''; position: absolute; top: 0; width: 1px; height: 6px; background: var(--line-strong); }
 .rail::before { left: 0; }
@@ -153,11 +172,11 @@ const pad = (n: number) => String(n + 1).padStart(2, '0')
 
 /* ── stages ─────────────────────────────────────────────────────── */
 .stages { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
-.stage { display: grid; grid-template-rows: auto var(--n); row-gap: 14px; }
+.stage { display: grid; grid-template-rows: auto var(--n); row-gap: 18px; }
 
 .hit { display: grid; gap: 2px; text-align: left; justify-items: start; padding: 4px 8px 4px 0; color: var(--fg-3); transition: color 0.3s; }
 .idx { color: inherit; }
-.name { font-size: 16px; font-weight: 600; font-variation-settings: 'wdth' 108; letter-spacing: -0.005em; }
+.name { font-size: clamp(16px, 1.5vw, 21px); font-weight: 600; font-variation-settings: 'wdth' 108; letter-spacing: -0.005em; }
 .stage.on .hit, .stage.done .hit, .hit:hover { color: var(--fg); }
 
 .track { position: relative; display: block; height: var(--n); }
@@ -171,15 +190,15 @@ const pad = (n: number) => String(n + 1).padStart(2, '0')
   transition: background-color 0.3s, border-color 0.3s, color 0.3s;
 }
 .human .node { border-radius: 50%; }
-.node svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: square; }
-.node i { width: 7px; height: 7px; background: currentColor; }
+.node svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: square; }
+.node i { width: 9px; height: 9px; background: currentColor; }
 .human .node i { border-radius: 50%; }
 .done .node { border-color: var(--fg); color: var(--fg); }
 .on .node { background: var(--signal); border-color: var(--signal); color: var(--carbon); box-shadow: 0 0 0 1px var(--signal-edge); }
 
 /* a wire, and the live trace that is drawn over it */
 .wire { position: absolute; left: var(--n); right: 0; top: 50%; }
-.lane { position: absolute; left: 0; right: 0; top: calc(var(--l) * 9px); height: 1px; background: var(--line-strong); }
+.lane { position: absolute; left: 0; right: 0; top: calc(var(--l) * 11px); height: 1px; background: var(--line-strong); }
 .lane i { position: absolute; left: 0; top: -0.5px; height: 2px; width: 0; background: var(--active); }
 .lane i::after {
   content: ''; position: absolute; right: -3px; top: -2px; width: 6px; height: 6px;
@@ -191,15 +210,15 @@ const pad = (n: number) => String(n + 1).padStart(2, '0')
 /* parallel lanes finish at different times */
 .lanes .lane:nth-child(1) i { transition-duration: calc(var(--draw) * 0.62); }
 .lanes .lane:nth-child(3) i { transition-duration: calc(var(--draw) * 0.82); }
-.lanes::before, .lanes::after { content: ''; position: absolute; top: -9px; width: 1px; height: 19px; background: var(--line-strong); }
+.lanes::before, .lanes::after { content: ''; position: absolute; top: -11px; width: 1px; height: 23px; background: var(--line-strong); }
 .lanes::before { left: 0; }
 .lanes::after { right: 0; }
 
 /* ── the return path: a U under the row, from production back to intent ── */
-.ret, .back { grid-row: 2; grid-column: 1 / -1; height: 46px; }
+.ret, .back { grid-row: 2; grid-column: 1 / -1; height: 58px; }
 .ret { position: relative; display: block; margin-left: calc(var(--n) / 2); }
 .ret .track { display: none; }
-.ret .hit { position: absolute; left: 22px; bottom: 9px; display: flex; gap: 10px; align-items: baseline; padding: 0; }
+.ret .hit { position: absolute; left: 26px; bottom: 12px; display: flex; gap: 10px; align-items: baseline; padding: 0; }
 .back { position: relative; margin-left: calc(var(--n) / 2); margin-right: calc(100% / 6 - var(--n) / 2); pointer-events: none; }
 .fb { position: absolute; background: var(--line-strong); }
 .fb i { position: absolute; background: var(--active); }
@@ -220,16 +239,10 @@ const pad = (n: number) => String(n + 1).padStart(2, '0')
 
 /* ── readout and caption ────────────────────────────────────────── */
 .desc { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.readout {
-  display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: baseline;
-  margin-top: 30px; min-height: 2.6em;
-  font-size: clamp(18px, 1.7vw, 23px); line-height: 1.3; letter-spacing: -0.01em;
-}
-.readout .mono { color: var(--fg-3); }
 figcaption {
   display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap;
-  margin-top: 22px; padding-top: 12px;
-  border-top: 1px solid var(--line); color: var(--fg-3);
+  margin-top: clamp(40px, 5vw, 72px);
+  color: var(--fg-3);
 }
 figcaption > span:first-child { max-width: 62em; }
 .legend { display: flex; gap: 20px; }
@@ -240,6 +253,8 @@ figcaption > span:first-child { max-width: 62em; }
 /* ── narrow screens: the loop turns vertical and every stage is spelled out ── */
 @media (max-width: 820px) {
   .loop { --n: 28px; }
+  .readout { display: none; }
+  .name { font-size: 17px; }
   .rails { display: none; }
   .stages { grid-template-columns: minmax(0, 1fr); padding-left: 22px; }
   .stage {
@@ -255,8 +270,6 @@ figcaption > span:first-child { max-width: 62em; }
     transition: color 0.3s;
   }
   .stage.on .desc { color: var(--fg); }
-  .readout { display: none; }
-
   .wire { left: 50%; right: auto; top: var(--n); bottom: 0; }
   .lane { left: calc(var(--l) * 7px); right: auto; top: 0; bottom: 0; width: 1px; height: auto; }
   .lane i { left: -0.5px; top: 0; width: 2px; height: 0; }

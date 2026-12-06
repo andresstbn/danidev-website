@@ -5,47 +5,50 @@ const c = useContent()
 </script>
 
 <template>
-  <section class="sec">
-    <div class="container pair">
-      <div id="teaching">
-        <h2 class="sec-title">{{ c.teaching.title }}</h2>
-        <p class="body">{{ c.teaching.body }}</p>
-        <p class="mono label">{{ c.teaching.coursesLabel }}</p>
-        <ul class="courses">
-          <li v-for="course in c.teaching.courses" :key="course">{{ course }}</li>
-        </ul>
+  <section id="teaching" class="band">
+    <div class="container grid">
+      <div class="main">
+        <h2 class="label">{{ c.teaching.title }}</h2>
+        <p class="statement">{{ c.teaching.body }}</p>
       </div>
 
-      <div id="notes">
-        <h2 class="sec-title">{{ c.notes.title }}</h2>
-        <p class="empty">{{ c.notes.empty }}</p>
-        <p class="body">
-          {{ c.notes.body }}
-          <a class="link" :href="site.linkedin" target="_blank" rel="noopener me">{{ c.notes.linkedin }}</a>.
-        </p>
+      <div class="side">
+        <h3 class="small">{{ c.teaching.coursesLabel }}</h3>
+        <ul>
+          <li v-for="course in c.teaching.courses" :key="course">{{ course }}</li>
+        </ul>
+
+        <div id="notes" class="notes">
+          <h3 class="small">{{ c.notes.title }}</h3>
+          <p>
+            {{ c.notes.empty }} {{ c.notes.body }}
+            <a class="link" :href="site.linkedin" target="_blank" rel="noopener me">{{ c.notes.linkedin }}</a>.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 </template>
 
 <style scoped>
-.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px var(--pad); }
-.sec-title { position: static; }
-.body { margin-top: 28px; color: var(--fg-2); max-width: 32em; text-wrap: pretty; }
-.label { margin-top: 32px; color: var(--fg-3); }
-.courses { margin-top: 10px; max-width: 32em; }
-.courses li { padding: 11px 0; border-top: 1px solid var(--line); font-weight: 500; }
-.courses li:last-child { border-bottom: 1px solid var(--line); }
-
-.empty {
-  margin-top: 28px;
-  font-size: clamp(24px, 2.6vw, 36px); font-weight: 600;
-  font-variation-settings: 'wdth' 106; letter-spacing: -0.025em; line-height: 1.1;
+/* A quiet passage on the raised surface: one paragraph, one short list. */
+.band { background: var(--surface); padding: clamp(80px, 9.5vw, 152px) 0; }
+.grid { row-gap: 56px; }
+.main { grid-column: 1 / span 7; }
+.statement {
+  margin-top: clamp(24px, 3vw, 44px);
+  font-size: clamp(21px, 2.15vw, 32px); line-height: 1.24; letter-spacing: -0.018em; font-weight: 440;
+  text-wrap: pretty;
 }
-.empty + .body { margin-top: 16px; }
-.body a { color: var(--fg); }
+.side { grid-column: 9 / -1; align-self: end; }
+h3.small { font-weight: 400; }
+ul { margin-top: 10px; }
+li { font-size: clamp(19px, 1.6vw, 23px); font-weight: 560; letter-spacing: -0.02em; line-height: 1.42; }
+.notes { margin-top: clamp(36px, 4vw, 56px); }
+.notes p { margin-top: 10px; color: var(--fg-2); font-size: 16px; max-width: 28em; text-wrap: pretty; }
+.notes a { color: var(--fg); }
 
-@media (max-width: 820px) {
-  .pair { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 900px) {
+  .main, .side { grid-column: 1 / -1; }
 }
 </style>

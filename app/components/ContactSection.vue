@@ -26,16 +26,14 @@ onUnmounted(() => clearInterval(clock))
 </script>
 
 <template>
-  <section id="contact" class="sec">
+  <section id="contact" class="contact">
     <div class="container">
-      <div class="sec-grid">
-        <h2 class="sec-title">{{ c.contact.title }}</h2>
-        <p class="sec-lede">{{ c.contact.lede }}</p>
-      </div>
+      <h2 class="label">{{ c.contact.title }}</h2>
+      <p class="lede">{{ c.contact.lede }}</p>
 
       <p class="email"><a :href="`mailto:${site.email}`">{{ site.email }}</a></p>
 
-      <div class="actions mono">
+      <div class="actions">
         <button type="button" class="link" @click="copy">
           <span aria-live="polite">{{ copied ? c.contact.copied : c.contact.copy }}</span>
         </button>
@@ -49,10 +47,11 @@ onUnmounted(() => clearInterval(clock))
 </template>
 
 <style scoped>
-.email {
-  container-type: inline-size;
-  margin-top: clamp(40px, 6vw, 88px);
-}
+.contact { padding: clamp(88px, 11vw, 176px) 0 clamp(40px, 5vw, 72px); }
+.lede { margin-top: clamp(24px, 3vw, 44px); max-width: 20em; }
+
+/* The address is the call to action, set to the full measure. */
+.email { container-type: inline-size; margin-top: clamp(64px, 10vw, 168px); }
 .email a {
   display: inline-block;
   font-size: calc(100cqi / 12.4);
@@ -61,20 +60,21 @@ onUnmounted(() => clearInterval(clock))
   letter-spacing: -0.04em;
   line-height: 1;
   white-space: nowrap;
-  transition: font-variation-settings 0.5s var(--ease), letter-spacing 0.5s var(--ease);
+  background: linear-gradient(var(--active), var(--active)) 0 100% / 0 0.045em no-repeat;
+  padding-bottom: 0.06em;
+  transition: background-size 0.6s var(--ease);
 }
-.email a:hover { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; text-decoration-color: var(--signal); }
-[data-theme='light'] .email a:hover { text-decoration-color: currentColor; }
+.email a:hover { background-size: 100% 0.045em; }
 
 .actions {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 14px 32px;
-  margin-top: clamp(24px, 3vw, 40px); padding-top: 16px;
-  border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px clamp(24px, 3vw, 44px);
+  margin-top: clamp(20px, 2.4vw, 32px);
+  font-size: 15px;
 }
 .time { margin-left: auto; color: var(--fg-3); }
 .clock { color: var(--fg); font-variant-numeric: tabular-nums; }
 
-@media (max-width: 820px) {
+@media (max-width: 760px) {
   .time { margin-left: 0; flex-basis: 100%; }
 }
 </style>
